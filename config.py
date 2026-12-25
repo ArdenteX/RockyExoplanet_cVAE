@@ -1,4 +1,5 @@
 import numpy as np
+import torch
 np.random.seed(125)
 
 
@@ -94,7 +95,14 @@ xlocators = [0.05, 0.2, 0.2, 0.02, 0.2, 0.4, 1, 0.2]
 
 xminorlocators = [0.01, 0.04, 0.04, 0.004, 0.04, 0.08, 0.2, 0.04]
 
-DEVICE = 'cuda'
+DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
 
-BASE_PATH = '.\\data'
+DATASET_PATH = './datasets'
+
+CHECKPOINT_PATH = './checkpoints'
+
+IMG_PATH = './imgs'
+
+# Backward-compatible alias pointing strictly to the main datasets directory
+BASE_PATH = DATASET_PATH
 
